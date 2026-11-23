@@ -54,6 +54,7 @@ def render_viral_video(
 
     cmd = [
         "ffmpeg", "-y",
+        "-stream_loop", "-1",
         "-ss", str(round(start_offset, 2)),
         "-i", background_video_path,
         "-i", voiceover_audio_path,

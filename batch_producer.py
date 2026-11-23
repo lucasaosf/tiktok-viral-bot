@@ -13,17 +13,20 @@ from video_engine import render_viral_video
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 TEMP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "temp")
-ROBLOX_VIDEO = os.path.join(ASSETS_DIR, "roblox_bg.mp4")
 
-DEFAULT_HASHTAGS = "#fyp #foryou #viral #storytime #redditstories #mystery #roblox #satisfying #creepypasta #trending #usa"
+GTA6_VIDEO = os.path.join(ASSETS_DIR, "gta6_bg.mp4")
+ROBLOX_VIDEO = os.path.join(ASSETS_DIR, "roblox_bg.mp4")
+BACKGROUND_VIDEO = GTA6_VIDEO if os.path.exists(GTA6_VIDEO) else ROBLOX_VIDEO
+
+DEFAULT_HASHTAGS = "#gta6 #grandtheftauto6 #gta #rockstargames #gta6trailer #gaming #fyp #foryou #viral #trending #ps5 #xbox #vicecity"
 
 SLOT_HOURS = ["14:00", "17:00", "21:00"]
 
-def produce_batch(start_day_offset: int = 1, total_days: int = 9, story_start_index: int = 3):
+def produce_batch(start_day_offset: int = 1, total_days: int = 7, story_start_index: int = 0):
     """
-    Produz em lote os vídeos para os próximos dias (3 por dia),
+    Produz em lote os vídeos para a semana toda (3 por dia = 21 vídeos de GTA 6),
     gerando nomes organizados por Dia e Horário de agendamento:
-    Ex: D02_14h_story_id.mp4
+    Ex: D01_14h_gta6_map_scale.mp4
     """
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(TEMP_DIR, exist_ok=True)
@@ -32,10 +35,10 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 9, story_start_in
     schedule_records = []
 
     print("\n" + "=" * 65)
-    print("🏭 [BATCH PRODUCER] INICIANDO PRODUÇÃO EM MASSA DO LOTE 1")
-    print(f"   Dias a cobrir: {total_days} dias (3 vídeos por dia)")
-    print(f"   Total de vídeos: {total_days * 3}")
-    print(f"   Horários por dia: {', '.join(SLOT_HOURS)} (Horário Nobre EUA)")
+    print("🏭 [BATCH PRODUCER] INICIANDO PRODUÇÃO EM MASSA - GTA 6 VIRAL")
+    print(f"   Dias a cobrir: {total_days} dias (3 vídeos por dia = {total_days * 3} vídeos)")
+    print(f"   Background: {os.path.basename(BACKGROUND_VIDEO)}")
+    print(f"   Horários por dia: {', '.join(SLOT_HOURS)} (Horário Nobre)")
     print("=" * 65 + "\n")
 
     current_story_idx = story_start_index
@@ -44,7 +47,7 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 9, story_start_in
     for d in range(total_days):
         target_day = base_date + timedelta(days=(start_day_offset + d))
         date_str = target_day.strftime("%Y-%m-%d")
-        day_num = start_day_offset + d + 1  # Ex: D02, D03...
+        day_num = start_day_offset + d  # Ex: D01, D02...
 
         for slot_idx, slot_time in enumerate(SLOT_HOURS):
             hour_str = slot_time.split(":")[0] + "h"
@@ -58,7 +61,7 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 9, story_start_in
             caption_path = os.path.join(OUTPUT_DIR, f"{prefix}_caption.txt")
 
             # Se o vídeo já foi renderizado anteriormente, pula
-            if os.path.exists(video_path) and os.path.getsize(video_path) > 10 * 1024 * 1024:
+            if os.path.exists(video_path) and os.path.getsize(video_path) > 5 * 1024 * 1024:
                 print(f"⏩ [Vídeo já existe] {prefix}.mp4 (pulando renderização)")
             else:
                 print("\n" + "-" * 60)
@@ -67,16 +70,17 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 9, story_start_in
                 print(f"   Hook: \"{story['hook']}\"")
                 print("-" * 60)
 
-                # 1. Narração
+                # 1. Narração neural de alta retenção
                 duration, cues = generate_voice(story["text"], audio_path, voice="en-US-ChristopherNeural")
-                # 2. Legendas dinâmicas
+                # 2. Legendas dinâmicas estilizadas (formato TikTok)
                 generate_ass_subtitles(cues, subs_path)
-                # 3. Renderização FFmpeg
-                render_viral_video(ROBLOX_VIDEO, audio_path, subs_path, video_path)
+                # 3. Renderização FFmpeg com gameplay de GTA 6 em loop
+                render_viral_video(BACKGROUND_VIDEO, audio_path, subs_path, video_path)
 
             caption = (
                 f"{story['hook']}\n\n"
-                f"What would you do? Comment below! 👇\n\n"
+                f"{story['title']} 🎮 Vice City 2025/2026\n\n"
+                f"Are you hyped for GTA 6? Drop a comment below! 👇\n\n"
                 f"{DEFAULT_HASHTAGS}"
             )
             with open(caption_path, "w", encoding="utf-8") as f:
@@ -97,23 +101,27 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 9, story_start_in
             current_story_idx += 1
             total_produced += 1
 
-    # Salva o plano completo de agendamento em JSON
-    plan_path = os.path.join(OUTPUT_DIR, "lote_1_schedule_plan.json")
+    # Salva o plano completo de agendamento em JSON (novo e legado)
+    plan_path = os.path.join(OUTPUT_DIR, "gta6_schedule_plan.json")
+    legacy_plan_path = os.path.join(OUTPUT_DIR, "lote_1_schedule_plan.json")
     with open(plan_path, "w", encoding="utf-8") as f:
+        json.dump(schedule_records, f, indent=2, ensure_ascii=False)
+    with open(legacy_plan_path, "w", encoding="utf-8") as f:
         json.dump(schedule_records, f, indent=2, ensure_ascii=False)
 
     print("\n" + "=" * 65)
-    print("🎉 [LOTE 1 CONCLUÍDO COM SUCESSO]")
-    print(f"   Total de vídeos prontos: {len(schedule_records)}")
+    print("🎉 [PRODUÇÃO CONCLUÍDA COM SUCESSO]")
+    print(f"   Total de vídeos no plano: {len(schedule_records)}")
     print(f"   Plano de agendamento salvo em: {plan_path}")
     print("=" * 65 + "\n")
 
     return schedule_records
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Produtor em lote do Lote 1 (TikTok US)")
-    parser.add_argument("--days", type=int, default=3, help="Quantidade de dias a produzir agora (3 vídeos/dia)")
+    parser = argparse.ArgumentParser(description="Produtor em lote GTA 6 (TikTok US / Global)")
+    parser.add_argument("--days", type=int, default=7, help="Quantidade de dias a produzir (3 vídeos/dia, padrão: 7)")
     parser.add_argument("--offset", type=int, default=1, help="Dia inicial (1 = amanhã)")
+    parser.add_argument("--start-idx", type=int, default=0, help="Índice inicial da história (padrão: 0)")
     args = parser.parse_args()
 
-    produce_batch(start_day_offset=args.offset, total_days=args.days)
+    produce_batch(start_day_offset=args.offset, total_days=args.days, story_start_index=args.start_idx)

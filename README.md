@@ -1,36 +1,35 @@
-# 🎬 TikTok Viral Automation — US & Europe (Dark Channel, Auto-Upload & Live 24/7)
+# 🎬 TikTok Viral Automation — US & Global (GTA 6 Gameplay Cuts & Dark Channel)
 
-Sistema profissional em Python para criação em massa de **vídeos virais (Shorts/TikTok)**, **publicação 100% automatizada com tecnologia anti-detecção (Stealth)** e **transmissão contínua de Lives 24/7 de Roblox** com foco em monetização em **Dólar (USD)** nos **Estados Unidos e Europa**.
+Sistema profissional em Python para criação em massa de **vídeos virais (Shorts/TikTok)** baseados em **cortes de gameplay em alta definição do GTA 6**, **publicação automatizada com tecnologia anti-detecção (Stealth)** e **transmissão contínua de Lives 24/7** com foco em engajamento viral e monetização em **Dólar (USD)** nos **Estados Unidos e internacionalmente**.
 
 ---
 
 ## 🚀 Como Funciona o Sistema
 
-O robô automatiza o ciclo completo de crescimento no TikTok:
+O robô automatiza o ciclo completo de crescimento no TikTok com conteúdo de GTA 6 em alta:
 
-1. **Roteiros Virais em Inglês (`story_generator.py`):**
-   - Histórias com ganchos fortes nos primeiros 3 segundos (*hooks*) para máxima retenção.
-   - Textos calculados para durar **mais de 60 segundos** (requisito obrigatório para o *TikTok Creator Rewards Program*).
+1. **Roteiros Virais de GTA 6 (`story_generator.py`):**
+   - 21 roteiros cobrindo física dos fluidos, tamanho do mapa de Vice City/Leonida, IA da polícia tática, 70%+ de interiores acessíveis, NPCs inteligentes e vazamentos oficiais.
+   - Ganchos magnéticos (*hooks*) nos primeiros 3 segundos para máxima retenção de visualização.
 
 2. **Voz Neural Americana (`voice_engine.py`):**
    - Narração natural e cinematográfica usando a voz oficial do TikTok gringo (`en-US-ChristopherNeural` da Microsoft Edge-TTS).
-   - Milissegundos exatos mapeados para sincronização labial e legendagem.
+   - Milissegundos exatos mapeados para sincronização e legendagem dinâmica.
 
 3. **Legendas Dinâmicas Coloridas (`subtitle_engine.py`):**
    - Legendas no padrão *pop-up* (amarelo neon e branco com contorno preto) no formato `.ass`.
    - Posicionamento no terço superior para não conflitar com a interface do TikTok.
 
-4. **Renderização Vertical 9:16 (`video_engine.py`):**
-   - Compila gameplay de Roblox em **1080x1920 a 60 FPS**.
+4. **Renderização Vertical 9:16 com GTA 6 (`video_engine.py`):**
+   - Compila gameplay de GTA 6 em loop sem cortes em **1080x1920 a 60 FPS**.
 
 5. **Conexão Segura & Postagem Automática (`tiktok_auth.py` e `tiktok_uploader_stealth.py`):**
    - Usa o executável oficial do Google Chrome com perfil persistente (`tiktok_session/`).
    - Tecnologia **Playwright Stealth** que mascara `navigator.webdriver = false`.
-   - Digitação e navegação com variações de velocidade humana para **risco zero** de ban ou shadowban.
+   - Digitação e navegação com variações de velocidade humana para **risco zero** de detecção ou shadowban.
 
-6. **Transmissão Contínua de Live 24/7 (`live_streamer.py`):**
-   - Transmite Roblox ininterruptamente com trilha sonora Lofi e banners de engajamento (*Follow for Good Luck*).
-   - Reconexão automática em caso de oscilação de rede.
+6. **Gerador em Lote da Semana (`batch_producer.py` / `gerar_lote_gta6.bat`):**
+   - Gera os 21 vídeos da semana (3 por dia: 14:00, 17:00, 21:00) organizados com plano de agendamento em JSON (`output/gta6_schedule_plan.json`).
 
 ---
 
