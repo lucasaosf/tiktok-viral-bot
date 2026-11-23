@@ -44,8 +44,8 @@ def render_viral_video(
     os.makedirs(os.path.dirname(os.path.abspath(output_video_path)), exist_ok=True)
 
     # 3. Escape subtitle path for FFmpeg filter on Windows
-    # FFmpeg requires forward slashes and escaped colons in filter graph paths
-    clean_sub_path = os.path.abspath(subtitle_ass_path).replace("\\", "/").replace(":", "\\:")
+    # FFmpeg requires forward slashes and escaped colons/quotes in filter graph paths
+    clean_sub_path = os.path.abspath(subtitle_ass_path).replace("\\", "/").replace(":", "\\:").replace("'", "'\\''")
 
     # Build video filter chain:
     # 1. Scale and crop to exact 1080x1920 (9:16 vertical)
