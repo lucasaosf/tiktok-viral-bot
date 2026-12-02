@@ -211,5 +211,237 @@ Seeing hundreds of uniquely rendered NPCs on Vice Beach simultaneously proves Ro
 Gaming stores across the world are already preparing for record-shattering midnight launch crowds unseen since the original launch of GTA 5.
 With pre-orders expected to go live following Trailer 2, fans are counting down every single day until we can return to the neon streets of Vice City.
 Will you be taking a week off work or school when GTA 6 releases? Comment your answer below!"""
+    },
+
+    # DIA 8 (LOTE 2)
+    {
+        "id": "gta6_secret_underground_bunkers",
+        "title": "Secret Underground Bunkers in Leonida",
+        "hook": "Hidden beneath the swamps of GTA 6 is a secret Cold War bunker network.",
+        "text": """Hidden beneath the swamps of GTA 6 is a secret Cold War bunker network. Data miners analyzing the leaked coordinates found references to abandoned missile silos and flooded subterranean tunnels scattered across rural Leonida.
+Just like the legendary Mount Chiliad mystery in GTA 5, Rockstar has reportedly buried clues inside cryptic radio broadcasts and graffiti murals.
+Players who dive into the murky swamp waters or explore remote airfields at night might stumble upon locked steel hatches that only open under specific weather conditions.
+Do you think these bunkers hide government experiments or UFO tech? Drop your theory below!"""
+    },
+    {
+        "id": "gta6_bermuda_triangle_mystery",
+        "title": "The Vice City Bermuda Triangle",
+        "hook": "Whatever you do, do not fly a plane too far east of Vice City.",
+        "text": """Whatever you do, do not fly a plane too far east of Vice City. Because GTA 6 is set in a fictionalized Florida, the eastern ocean borders a terrifying parody of the Bermuda Triangle.
+According to insider leaks, flying or sailing past a certain maritime boundary triggers strange compass malfunctions, sudden violent squalls, and eerie radio static.
+Deep-sea explorers have even spotted coordinates pointing to sunken cargo planes and ghost ships resting on the ocean floor.
+Would you dare take a submarine out there at midnight? Let me know in the comments!"""
+    },
+    {
+        "id": "gta6_dynamic_body_weight",
+        "title": "GTA San Andreas Body System Returns",
+        "hook": "Your character's body actually changes based on what you eat in GTA 6.",
+        "text": """Your character's body actually changes based on what you eat in GTA 6. Rockstar is bringing back the beloved fitness and weight system from San Andreas, upgraded with next-gen muscle simulation.
+If Lucia or Jason spend all day eating fast food at Cluckin Bell, they will visibly gain weight and lose stamina during foot chases.
+Hit the outdoor gyms on Vice Beach, however, and you will build lean muscle, punch harder in street fights, and sprint longer from the police.
+Will you make your character a bodybuilder or a fast-food legend? Comment below!"""
+    },
+
+    # DIA 9 (LOTE 2)
+    {
+        "id": "gta6_smart_traffic_accidents",
+        "title": "Real-Life Traffic & Road Rage AI",
+        "hook": "NPC drivers in GTA 6 actually react like real Miami road-ragers.",
+        "text": """NPC drivers in GTA 6 actually react like real Miami road-ragers. Gone are the days when pedestrians simply screamed and ran away after a minor fender bender.
+In Leonida, if you cut off a luxury sports car or scratch someone's pickup truck, the driver might step out with a baseball bat, record your license plate on their phone, or chase you down the highway.
+Even wilder, multi-car pileups now require real tow trucks and ambulances to clear the highway lanes dynamically.
+How long before you cause a massive highway jam in Vice City?"""
+    },
+    {
+        "id": "gta6_cryptocurrency_blackmarket",
+        "title": "Secret Crypto & Dark Web Market",
+        "hook": "GTA 6 has an entire hidden dark web economy on your in-game phone.",
+        "text": """GTA 6 has an entire hidden dark web economy on your in-game phone. Forget simply buying stocks on the BAWSAQ exchange like in GTA 5.
+Leaks reveal that hackers and underground fixers will pay you in untraceable digital currency for high-risk robberies and stolen luxury cars.
+You can launder dirty cash through front businesses like nightclubs, car washes, and pawn shops across Vice City to avoid attracting federal attention.
+Are you going to build a clean empire or rule the underground market?"""
+    },
+    {
+        "id": "gta6_destructible_environments",
+        "title": "Next-Gen Destructible Walls & Cover",
+        "hook": "Wooden walls and concrete pillars actually shatter during gunfights in GTA 6.",
+        "text": """Wooden walls and concrete pillars actually shatter during gunfights in GTA 6. Rockstar overhauled its RAGE physics engine so bullets tear through drywall, shatter neon signs, and chip away brick cover in real time.
+Hiding behind a thin wooden fence or a parked sedan will no longer protect you from high-caliber rifles.
+Explosions leave permanent scorch marks and blast debris across nearby streets, forcing you to constantly move during intense shootouts.
+This changes combat forever. Are you ready for tactical GTA gunfights?"""
+    },
+
+    # DIA 10 (LOTE 2)
+    {
+        "id": "gta6_swamp_cult_mystery",
+        "title": "The Creepy Everglades Swamp Cult",
+        "hook": "There is a terrifying secret cult hiding deep inside the GTA 6 swamps.",
+        "text": """There is a terrifying secret cult hiding deep inside the GTA 6 swamps. Just like the creepy Night Folk from Red Dead Redemption 2, players exploring the Grassrivers wetlands after dark are not alone.
+Leaked world-event files mention strange ritual fires, abandoned airboats, and masked figures stalking campers through the fog.
+If you hear whispering near the cypress trees at three in the morning, it might already be too late to run.
+Would you explore the swamp alone at night? Drop a comment!"""
+    },
+    {
+        "id": "gta6_airport_security_heists",
+        "title": "Stealing Jets From Vice International",
+        "hook": "Stealing a commercial jet in GTA 6 is ten times harder than in GTA 5.",
+        "text": """Stealing a commercial jet in GTA 6 is ten times harder than in GTA 5. In older games, you could simply ramp a sports car over the airport fence and hijack a jumbo jet in five seconds.
+In GTA 6, Vice City International Airport features realistic security checkpoints, automated radar sweeps, and armored tactical response teams.
+If you breach the runway without a forged security pass, anti-aircraft defenses and SWAT helicopters will lock onto you before your wheels even leave the tarmac.
+Think you still have the skills to pull off a clean runway escape?"""
+    },
+    {
+        "id": "gta6_realistic_injury_healing",
+        "title": "Brutal Realism: Gunshot Wounds & Medkits",
+        "hook": "Eating a snack no longer magically heals bullet wounds in GTA 6.",
+        "text": """Eating a snack no longer magically heals bullet wounds in GTA 6. Rockstar is introducing a gritty survival system where heavy damage slows your movement and blurs your vision.
+Instead of instantly regenerating health, you have to duck behind cover to wrap bandages, pop painkillers, or carry your wounded partner to safety.
+If you wait too long during a shootout, blood loss will force you to retreat before the police close in.
+Do you love this hardcore realism or miss classic arcade healing?"""
+    },
+
+    # DIA 11 (LOTE 2)
+    {
+        "id": "gta6_tommy_vercetti_easter_egg",
+        "title": "Hidden Tommy Vercetti Tribute Found",
+        "hook": "Rockstar hid an emotional tribute to Tommy Vercetti inside Vice City.",
+        "text": """Rockstar hid an emotional tribute to Tommy Vercetti inside Vice City. Even though GTA 6 takes place in the modern HD universe, eagle-eyed fans spotted classic Vice City landmarks redesigned in the trailer.
+Rumors suggest Starfish Island still holds a legendary mansion filled with subtle nods to the late Ray Liotta and the iconic nineteen-eighties kingpin.
+From vintage Hawaiian shirts in thrift stores to classic synthwave tracks on the radio, nostalgia is everywhere in Leonida.
+Who else grew up playing Vice City on PlayStation 2? Let me know!"""
+    },
+    {
+        "id": "gta6_pet_alligator_chaos",
+        "title": "Florida Man & Alligator Random Events",
+        "hook": "The random events in GTA 6 are straight out of real Florida headlines.",
+        "text": """The random events in GTA 6 are straight out of real Florida headlines. In the official trailer, Rockstar already showed alligators walking straight into convenience stores and backyard swimming pools.
+Insider reports confirm hundreds of absurd dynamic encounters across Leonida, from naked joggers running from deputies to angry locals wrestling gators in drive-thrus.
+No two trips across Vice City will ever feel the same, because chaos happens even when you are just standing on the sidewalk.
+What is the craziest Florida Man moment you hope to see in GTA 6?"""
+    },
+    {
+        "id": "gta6_mount_chiliad_ufo_return",
+        "title": "The Alien & UFO Conspiracy Returns",
+        "hook": "The biggest unsolved alien mystery from GTA 5 is coming back in GTA 6.",
+        "text": """The biggest unsolved alien mystery from GTA 5 is coming back in GTA 6. For over a decade, players obsessed over the Mount Chiliad mural and secret UFO sightings in Los Santos.
+Now, leaked sky-event triggers hint at glowing triangular crafts hovering silently above the Leonida Keys during thunderstorm nights.
+Some theorists even believe an underwater alien base lies hidden off the coast, waiting for players to reach one hundred percent completion.
+Do you think Rockstar will finally reveal the full UFO truth in GTA 6?"""
+    },
+
+    # LOTE 3 - EASTER EGGS, ITENS SECRETOS, LUGARES OCULTOS E MISSÕES CURIOSAS
+    {
+        "id": "gta_secret_frozen_alien",
+        "title": "How to Find the Frozen Alien Easter Egg",
+        "hook": "Almost nobody knows you can actually see a frozen alien right at the start of GTA 5.",
+        "text": """Almost nobody knows you can actually see a frozen alien right at the start of GTA 5. During the opening prologue mission in North Yankton, instead of following the road after the train crossing, turn right and drive onto the frozen river underneath the bridge.
+If you look closely through the thick blue ice, you will see a terrifying extraterrestrial creature frozen solid beneath the surface.
+Rockstar hid this Easter egg in the very first five minutes of the game, and millions of players drove right past it without ever noticing.
+Did you find this alien on your first playthrough? Let me know!"""
+    },
+    {
+        "id": "gta_secret_navy_revolver",
+        "title": "How to Unlock the Secret Navy Revolver",
+        "hook": "You can unlock a hidden Red Dead Redemption 2 weapon inside GTA Online right now.",
+        "text": """You can unlock a hidden Red Dead Redemption 2 weapon inside GTA Online right now. To get the rare Navy Revolver, you have to hunt down five creepy serial killer clues scattered across Blaine County.
+Look for bloody handprints in Grapeseed, a machete stuck in a barn wall, and a black van parked near Sandy Shores.
+Once you find all five clues, wait between seven PM and five AM until the Los Santos Slasher ambushes you in the desert.
+Take him down and the Navy Revolver plus two hundred thousand dollars are yours. Have you unlocked it yet?"""
+    },
+    {
+        "id": "gta_secret_mount_gordo_ghost",
+        "title": "The Creepy Ghost of Mount Gordo",
+        "hook": "Do not climb Mount Gordo at eleven PM unless you want a serious jumpscare.",
+        "text": """Do not climb Mount Gordo at eleven PM unless you want a serious jumpscare. High up on the rocky cliffs northeast of Sandy Shores, a ghostly woman appears floating silently above the rock every single night between eleven PM and midnight.
+Look at the ground beneath her feet and you will see the word Jock written in blood, referring to the unsolved murder mystery of Jolene Cranley-Evans.
+If you walk too close, she vanishes instantly, leaving behind eerie screams if you use a sniper scope to zoom in.
+Have you ever visited Mount Gordo at midnight?"""
+    },
+    {
+        "id": "gta_secret_underwater_hatch",
+        "title": "The Mysterious Underwater Hatch Secret",
+        "hook": "Deep at the bottom of the ocean in GTA 5 is a locked hatch sending a secret code.",
+        "text": """Deep at the bottom of the ocean in GTA 5 is a locked hatch sending a secret code. Grab a scuba suit or submarine and dive off the eastern coast near Palomino Highlands.
+There, resting on the dark ocean floor, is a massive metal hatch with a glowing yellow window that looks straight out of the TV show Lost.
+Listen carefully and you can hear loud metallic tapping coming from inside. When players translated the Morse code, it spelled out: Hey, you never call, how do you fancy going bowling?
+A hidden Roman Bellic tribute from GTA 4! Would you dive down there alone?"""
+    },
+    {
+        "id": "gta_secret_golden_peyote_bigfoot",
+        "title": "Secret Mission: Play as Bigfoot vs The Beast",
+        "hook": "There is a secret boss fight in GTA 5 where you literally transform into Bigfoot.",
+        "text": """There is a secret boss fight in GTA 5 where you literally transform into Bigfoot. After collecting all twenty-seven Peyote plants, seven hidden Golden Peyote plants only spawn during thick foggy mornings between five thirty and eight AM.
+Eating them in the exact weekly order triggers a secret howling sound that leads you through the woods to a scrapyard.
+There, you transform into Sasquatch and face off against the terrifying Beast from Teen Wolf in a hidden boss battle.
+Once you win, you unlock the Beast in Director Mode. How many players even knew this existed?"""
+    },
+    {
+        "id": "gta_secret_abandoned_mineshaft",
+        "title": "Inside the Hidden Abandoned Mineshaft",
+        "hook": "Most GTA players have never stepped foot inside this secret underground mine.",
+        "text": """Most GTA players have never stepped foot inside this secret underground mine. Head over to Great Chaparral in the hills of Blaine County and look for old wooden boards sealing a dark tunnel entrance.
+Throw a sticky bomb or fire a rocket at the planks and they will shatter open, revealing a huge hidden cave system.
+Walk deep inside with a flashlight and you will discover a dead body dressed in a vintage nineteen-forties suit holding a film reel, solving one of Vinewood's oldest murder mysteries.
+Go check this secret location out if you have never been inside!"""
+    },
+    {
+        "id": "gta_secret_space_docker",
+        "title": "How to Get the Rare Alien Space Docker",
+        "hook": "This alien dune buggy is one of the rarest secret vehicles you can get in GTA.",
+        "text": """This alien dune buggy is one of the rarest secret vehicles you can get in GTA. Called the Space Docker, it features glowing green neon pipes, futuristic hover-style wheels, and bizarre sci-fi horn sounds.
+To unlock it in Story Mode, you have to track down all fifty hidden Spaceship Parts scattered across the entire map and deliver them to Omega in Sandy Shores.
+In GTA Online, it is even harder, requiring Arena War rank five hundred to permanently unlock as a Pegasus vehicle.
+Do you think it is worth the grind?"""
+    },
+    {
+        "id": "gta_secret_stone_hatchet",
+        "title": "How to Get the Overpowered Stone Hatchet",
+        "hook": "There is a secret melee weapon in GTA Online that makes you practically invincible.",
+        "text": """There is a secret melee weapon in GTA Online that makes you practically invincible. Wait for a text message from Maude Eccles and complete five quick bounty hunting missions across the map.
+Once you deliver the fifth target, Maude sends you the coordinates to a hidden treasure chest containing the Stone Hatchet.
+Every time you eliminate an enemy with it, your screen flashes orange and you gain Trevor's Rampage ability, giving you massive damage resistance and instant health regeneration.
+Go grab this secret item before your next heist!"""
+    },
+    {
+        "id": "gta_secret_human_labs_tunnel",
+        "title": "The Secret Underwater Escape Tunnel",
+        "hook": "You can swim through a hidden underwater pipe straight into Humane Labs.",
+        "text": """You can swim through a hidden underwater pipe straight into Humane Labs. Most players only ever see the heavily guarded front gates of the secret government research facility.
+However, if you put on scuba gear and dive into the ocean just east of the compound, you will find a massive submerged drainage tunnel guarded by a metal grate.
+Swim inside and follow the flooded concrete passage all the way up to emerge right inside the restricted cooling towers.
+It is one of the coolest secret entrances in the entire game!"""
+    },
+    {
+        "id": "gta_secret_infinity_8_killer",
+        "title": "The Terrifying Infinity 8 Serial Killer Clue",
+        "hook": "One of the darkest mysteries in GTA takes you to a secret underwater graveyard.",
+        "text": """One of the darkest mysteries in GTA takes you to a secret underwater graveyard. While exploring Sandy Shores, players started noticing creepy poems painted on abandoned walls mentioning the number eight.
+Follow the clues from the burned-out house to Bolingbroke Penitentiary, where an inmate named Merle Abrahams left a final riddle pointing north.
+Take a boat or helicopter to the tiny islands off the coast of Paleto Bay and dive deep underwater.
+Surrounding a small rock shelf, you will find eight wrapped bodies resting silently on the ocean floor."""
+    },
+    {
+        "id": "gta_secret_epsilon_robes",
+        "title": "The Bizarre Kifflom Cult Secret Mission",
+        "hook": "Did you know you can join a secret cult and steal two million dollars in GTA 5?",
+        "text": """Did you know you can join a secret cult and steal two million dollars in GTA 5? Switch to Michael, open the in-game browser, and visit the Epsilon Program website to take their bizarre personality quiz.
+After donating thousands of dollars, walking five miles through the desert in blue robes, and stealing rare cars, they finally trust you to guard a convoy full of cash.
+Instead of delivering the money to the helicopter, you can betray the cult, wipe out the security team, and drive away with over two million dollars.
+Would you betray Kifflom for the cash?"""
+    },
+    {
+        "id": "gta_secret_ufo_abduction_shirt",
+        "title": "How to Get Abducted by Aliens in GTA Online",
+        "hook": "If you get drunk at the exact right time in GTA, aliens will literally abduct you.",
+        "text": """If you get drunk at the exact right time in GTA, aliens will literally abduct you. After completing six hundred Bunker resupply missions in GTA Online, head into your nightclub and order Macbeth whiskey between one AM and four AM during rainy or snowy weather.
+Instead of waking up in the bathroom, your character wakes up on top of Mount Chiliad wearing a super rare UFO tattoo and alien boxers.
+Wait—if you also trigger the secret UFO event at Fort Zancudo, you can even get beamed up into a hidden underground bunker!
+Have you ever survived an alien abduction in GTA?"""
     }
 ]
+
+
+def get_random_story() -> Dict[str, str]:
+    """Retorna um roteiro aleatório do acervo."""
+    import random
+    return random.choice(VIRAL_STORIES)
