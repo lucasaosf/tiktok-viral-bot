@@ -5,7 +5,7 @@ import json
 import argparse
 from datetime import datetime, timedelta
 
-from story_generator import VIRAL_STORIES
+from story_generator import get_gta6_stories, ensure_cta
 from voice_engine import generate_voice
 from subtitle_engine import generate_ass_subtitles
 from video_engine import render_viral_video
@@ -44,6 +44,7 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 7, story_start_in
     current_story_idx = story_start_index
     total_produced = 0
 
+    gta6_stories = get_gta6_stories()
     for d in range(total_days):
         target_day = base_date + timedelta(days=(start_day_offset + d))
         date_str = target_day.strftime("%Y-%m-%d")
@@ -51,7 +52,7 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 7, story_start_in
 
         for slot_idx, slot_time in enumerate(SLOT_HOURS):
             hour_str = slot_time.split(":")[0] + "h"
-            story = VIRAL_STORIES[current_story_idx % len(VIRAL_STORIES)]
+            story = gta6_stories[current_story_idx % len(gta6_stories)]
             story_id = story.get("id", f"story_{current_story_idx}")
 
             prefix = f"D{day_num:02d}_{hour_str}_{story_id}"
@@ -70,8 +71,8 @@ def produce_batch(start_day_offset: int = 1, total_days: int = 7, story_start_in
                 print(f"   Hook: \"{story['hook']}\"")
                 print("-" * 60)
 
-                # 1. Narração neural de alta retenção
-                duration, cues = generate_voice(story["text"], audio_path, voice="en-US-ChristopherNeural")
+                # 1. Narração neural de alta retenção (com CTA completo: seguir, curtir, compartilhar e comentar)
+                duration, cues = generate_voice(ensure_cta(story["text"]), audio_path, voice="en-US-ChristopherNeural")
                 # 2. Legendas dinâmicas estilizadas (formato TikTok)
                 generate_ass_subtitles(cues, subs_path)
                 # 3. Renderização FFmpeg com gameplay de GTA 6 em loop

@@ -51,7 +51,8 @@ def create_viral_video(story: dict = None, voice: str = "en-US-ChristopherNeural
 
     # 1. Generate Voice and Subtitle Cues
     print("🎙️ 1. Gerando narração neural americana com Edge-TTS...")
-    duration, subtitle_cues = generate_voice(story["text"], audio_path, voice=voice)
+    from story_generator import ensure_cta
+    duration, subtitle_cues = generate_voice(ensure_cta(story["text"]), audio_path, voice=voice)
     print(f"   -> Áudio gerado com sucesso: {duration:.1f} segundos ({len(subtitle_cues)} blocos de fala)")
 
     # 2. Generate Stylized ASS Subtitles

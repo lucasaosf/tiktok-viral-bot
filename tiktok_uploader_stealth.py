@@ -191,11 +191,22 @@ def upload_video_to_tiktok(
                         if date_input.count() >= 1:
                             date_input.first.click(force=True)
                             human_delay(0.4, 0.8)
-                            # Seleciona dia no calendário pelo número do dia
+                            # Avança o mês no calendário se for diferente do mês atual (ex: dez/2026 -> jan/2027)
+                            now_dt = datetime.now()
+                            months_ahead = (target_dt.year - now_dt.year) * 12 + (target_dt.month - now_dt.month)
+                            if months_ahead > 0:
+                                next_arrows = page.locator('span.arrow:last-of-type, button[aria-label*="Next"], div[class*="calendar"] span[class*="arrow"]')
+                                for _ in range(months_ahead):
+                                    if next_arrows.count() > 0:
+                                        next_arrows.last.click(force=True)
+                                        human_delay(0.4, 0.7)
+                            # Seleciona dia válido (não desabilitado/fora do mês) pelo número do dia
                             day_num = str(target_dt.day)
-                            day_cell = page.locator(f'span.day:text-is("{day_num}"), div[class*="day"]:text-is("{day_num}")')
+                            day_cell = page.locator(f'span.day:not([class*="disabled"]):not([class*="outside"]):text-is("{day_num}"), div[class*="day"]:not([class*="disabled"]):not([class*="outside"]):text-is("{day_num}")')
+                            if day_cell.count() == 0:
+                                day_cell = page.locator(f'span.day:text-is("{day_num}"), div[class*="day"]:text-is("{day_num}")')
                             if day_cell.count() > 0:
-                                day_cell.first.click(force=True)
+                                (day_cell.last if target_dt.day >= 25 else day_cell.first).click(force=True)
                                 human_delay(0.4, 0.8)
                             page.keyboard.press("Escape")
                             human_delay(0.3, 0.5)
@@ -292,7 +303,29 @@ def _save_history(uploaded_set: set):
         json.dump(sorted(uploaded_set), f, indent=2, ensure_ascii=False)
 
 
-def upload_batch_from_plan(plan_path: str, auto_post: bool = True, limit: int = 0) -> int:
+def cleanup_uploaded_files(video_path: str):
+    """Remove o vídeo MP4, legenda TXT e arquivos temporários após confirmação no TikTok."""
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    stem = os.path.splitext(os.path.basename(video_path))[0]
+    candidates = [
+        video_path,
+        video_path.rsplit(".", 1)[0] + "_caption.txt",
+        os.path.join(base_dir, "temp", f"{stem}.mp3"),
+        os.path.join(base_dir, "temp", f"{stem}.ass"),
+    ]
+    removed = 0
+    for path in candidates:
+        if path and os.path.exists(path):
+            try:
+                os.remove(path)
+                removed += 1
+            except Exception:
+                pass
+    if removed:
+        print(f"🧹 [Limpeza] {removed} arquivo(s) local(is) removido(s) para economizar espaço ({os.path.basename(video_path)}).")
+
+
+def upload_batch_from_plan(plan_path: str, auto_post: bool = True, limit: int = 0, delete_after: bool = True) -> int:
     """Publica ou agenda em lote todos os vídeos pendentes de um plano JSON."""
     if not os.path.exists(plan_path):
         print(f"❌ Plano não encontrado: {plan_path}")
@@ -329,6 +362,8 @@ def upload_batch_from_plan(plan_path: str, auto_post: bool = True, limit: int = 
 
         uploaded.add(basename)
         _save_history(uploaded)
+        if delete_after and auto_post:
+            cleanup_uploaded_files(v_path)
         processed += 1
 
         if limit > 0 and processed >= limit:
@@ -369,12 +404,18 @@ if __name__ == "__main__":
     parser.add_argument("--schedule", default="", help="Data/hora para agendar ('YYYY-MM-DD HH:MM')")
     parser.add_argument("--plan", default="", help="Caminho do JSON de plano para envio em lote")
     parser.add_argument("--limit", type=int, default=0, help="Limite de vídeos no envio em lote (0 = todos)")
+    parser.add_argument("--keep-local", action="store_true", help="Mantém os arquivos locais após envio em lote (padrão: apaga)")
     parser.add_argument("--no-auto-post", action="store_true", help="Não clica em postar automaticamente (modo revisão)")
 
     args = parser.parse_args()
 
     if args.plan:
-        upload_batch_from_plan(args.plan, auto_post=not args.no_auto_post, limit=args.limit)
+        upload_batch_from_plan(
+            args.plan,
+            auto_post=not args.no_auto_post,
+            limit=args.limit,
+            delete_after=not args.keep_local
+        )
         sys.exit(0)
 
     v_path = args.video

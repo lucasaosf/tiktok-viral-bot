@@ -1,13 +1,24 @@
 """
-Acervo Oficial de Roteiros Virais do GTA 6 para TikTok (7 Dias / 21 Publicações)
-Cada roteiro contém:
-1. Hook magnético de 3 segundos
-2. Fatos e novidades bombásticas sobre física, mapa, IA policial, NPCs e história
-3. Chamada para engajamento nos comentários
-4. Ritmo dinâmico para retenção máxima no TikTok (EUA / Europa / Brasil)
+Acervo Oficial de Roteiros Virais do GTA 6 para TikTok
+Regras obrigatórias:
+1. 100% focado em GTA 6 (Leonida, Vice City, Lucia & Jason, segredos, teorias e mecânicas — nunca GTA 5)
+2. Hook magnético de 3 segundos
+3. Sempre finalizar a narração com CTA completo: Seguir, Curtir, Compartilhar e Comentar
+4. Ritmo dinâmico para retenção máxima no TikTok (EUA / Europa / Global)
 """
 
 from typing import Dict, List
+
+STANDARD_CTA = "Make sure to follow the page, leave a like, share this video with a friend, and drop a comment below!"
+
+
+def ensure_cta(text: str) -> str:
+    """Garante que toda narração termine pedindo para seguir, curtir, compartilhar e comentar."""
+    cleaned = text.strip()
+    lower = cleaned.lower()
+    if "follow" in lower and "share" in lower and "like" in lower and "comment" in lower:
+        return cleaned
+    return f"{cleaned}\n{STANDARD_CTA}"
 
 VIRAL_STORIES: List[Dict[str, str]] = [
     # DIA 1
@@ -437,11 +448,445 @@ Would you betray Kifflom for the cash?"""
 Instead of waking up in the bathroom, your character wakes up on top of Mount Chiliad wearing a super rare UFO tattoo and alien boxers.
 Wait—if you also trigger the secret UFO event at Fort Zancudo, you can even get beamed up into a hidden underground bunker!
 Have you ever survived an alien abduction in GTA?"""
+    },
+
+    # LOTE 4 - MAIS EASTER EGGS, ITENS RAROS, LUGARES SECRETOS E CURIOSIDADES PARA JOGADORES
+    {
+        "id": "gta_secret_phantom_christine_car",
+        "title": "The Haunted Driverless Car That Hunts You",
+        "hook": "There is a cursed driverless car in GTA Online that literally sets itself on fire to hunt you down.",
+        "text": """There is a cursed driverless car in GTA Online that literally sets itself on fire to hunt you down. Inspired by the classic horror movie Christine, this red Tornado spawns behind players late at night with bright red headlights and zero driver inside.
+The moment you step out of your vehicle, its engine roars, the car bursts into flames, and it relentlessly chases you through the streets of Los Santos.
+Even if you climb onto a roof, it waits silently below until you come back down.
+Have you ever been hunted by the Phantom Car?"""
+    },
+    {
+        "id": "gta_secret_double_action_revolver",
+        "title": "How to Get the Golden Double-Action Revolver",
+        "hook": "You can unlock a free solid gold revolver in GTA Online in less than ten minutes.",
+        "text": """You can unlock a free solid gold revolver in GTA Online in less than ten minutes. Wait for an email on your phone from vanderlinde@eyefind.com containing a mysterious black-and-white photograph.
+Follow the yellow question mark on your map, listen for the faint wind chime sound, and inspect three hidden clues across Blaine County.
+Once you uncover the buried treasure chest, you unlock the Golden Double-Action Revolver—and scoring fifty headshots with it earns you an instant two hundred fifty thousand dollar bonus!
+Did you claim this free gold weapon yet?"""
+    },
+    {
+        "id": "gta_secret_chiliad_fib_ufo",
+        "title": "How to Summon the Mount Chiliad UFO",
+        "hook": "Most players have never actually seen the real Mount Chiliad UFO appear in person.",
+        "text": """Most players have never actually seen the real Mount Chiliad UFO appear in person. Once you reach one hundred percent completion in GTA 5, climb to the wooden viewing platform at the very peak of Mount Chiliad.
+Wait until exactly three AM during a thunderstorm—or dial the weather cheat to trigger rain—and look straight up into the sky.
+A massive glowing saucer with FIB written on the hull materializes right above the mountain, buzzing with eerie static electricity.
+Go see this legendary Easter egg with your own eyes!"""
+    },
+    {
+        "id": "gta_secret_thelma_louise_cliff",
+        "title": "The Secret 7 PM Cliff Jump Easter Egg",
+        "hook": "If you stand on this cliff in GTA 5 at seven PM, you will witness something wild.",
+        "text": """If you stand on this cliff in GTA 5 at seven PM, you will witness something wild. Head to the steep canyon cliffs in Chiliad Mountain State Wilderness just before seven in the evening.
+Right on cue, two women in an old convertible Tornado speed past a line of police cruisers and launch straight off the edge of the cliff into the canyon below.
+If you use a sniper rifle to stop the police or block the car, you can actually steal the unique Tornado with guitars and sombreros in the back seat!
+Did you know you could keep that secret car?"""
+    },
+    {
+        "id": "gta_secret_vinewood_zombie",
+        "title": "The Secret Zombie Walking Around Vinewood",
+        "hook": "Did you know there is an actual zombie walking around Vinewood Boulevard?",
+        "text": """Did you know there is an actual zombie walking around Vinewood Boulevard? Outside the Oriental Theater, look for a pale guy in tattered clothes named Graham groaning and limping like the undead.
+Even though he is actually a struggling street actor, Rockstar gave him full zombie animations and hilarious hidden dialogue if you walk up and press right on the D-pad to talk to him.
+He complains about tourists taking selfies while begging for brains and coffee.
+Go visit him next time you cruise down Vinewood!"""
+    },
+    {
+        "id": "gta_secret_gold_dubsta2",
+        "title": "How to Spawn the Ultra-Rare Gold Dubsta 2",
+        "hook": "There is a secret luxury SUV in GTA Online that you cannot buy on any website.",
+        "text": """There is a secret luxury SUV in GTA Online that you cannot buy on any website. The Chrome and Gold Dubsta 2 features blacked-out badges, an offset spare tire, and custom metallic paint you cannot replicate at Los Santos Customs.
+To force it to spawn, call Ms. Baker from the Casino or start an MC Road Captain job to request a standard Dubsta 2.
+Then slowly drive past the Los Santos Customs near Burton between seven AM and three PM until a shiny gold or chrome version parks right outside.
+Store it in your garage immediately!"""
+    },
+    {
+        "id": "gta_secret_cayo_perico_nessie",
+        "title": "The Secret Loch Ness Monster in Cayo Perico",
+        "hook": "Rockstar hid a giant sea monster swimming off the coast of Cayo Perico.",
+        "text": """Rockstar hid a giant sea monster swimming off the coast of Cayo Perico. While sneaking around El Rubio's private island during the heist, take out your sniper scope or binoculars and scan the ocean near the south docks.
+If you are lucky, Pavel will suddenly warn you on the radio about an old friend lurking in the deep water.
+Look closely and you will spot a massive Loch Ness Monster silhouette breaching the waves before diving back into the abyss.
+Even El Rubio's guards are terrified of it! Have you spotted Nessie yet?"""
+    },
+    {
+        "id": "gta_secret_leonora_johnson_mystery",
+        "title": "Solving the 1975 Vinewood Murder Mystery",
+        "hook": "You can solve a fifty-year-old Vinewood murder mystery hidden across GTA 5.",
+        "text": """You can solve a fifty-year-old Vinewood murder mystery hidden across GTA 5. Scattered across all fifty corners of San Andreas are tiny glowing Letter Scraps torn from a confession note.
+Collecting all fifty pieces reveals the full story of a ruthless movie producer named Peter Dreyfuss who murdered actress Leonora Johnson decades ago.
+Once you finish the collection, a secret Strangers and Freaks mission unlocks in Vinewood Hills, letting you confront Dreyfuss face-to-face and decide his fate.
+Did you ever collect all fifty scraps?"""
+    },
+    {
+        "id": "gta_secret_sunken_warship_tank",
+        "title": "The Secret Underwater Tank & Cargo Ship",
+        "hook": "The ocean floor in GTA 5 hides an entire underwater graveyard of military gear.",
+        "text": """The ocean floor in GTA 5 hides an entire underwater graveyard of military gear. Grab a Kraken submarine or scuba suit and explore the deep trenches off the eastern and northern coastlines.
+You will discover a massive sunken cargo ship, a rusted World War Two submarine, crashed passenger jets, and even an intact Rhino Tank resting silently on the seabed.
+Many of these underwater wrecks also hold hidden briefcases stuffed with twenty-five thousand dollars in cash in Story Mode.
+How deep have you explored the GTA ocean?"""
+    },
+    {
+        "id": "gta_secret_up_n_atomizer",
+        "title": "The Secret Alien Gun That Saves Stuck Vehicles",
+        "hook": "Every smart GTA Online player carries this weird alien gun for one genius reason.",
+        "text": """Every smart GTA Online player carries this weird alien gun for one genius reason. Called the Up-n-Atomizer, this retro sci-fi pistol fires a concentrated kinetic shockwave with unlimited ammo.
+Instead of blowing up cars like a rocket launcher, it blasts vehicles sideways across the road without destroying them.
+Whenever your multi-million-dollar sell mission truck gets wedged between two trees or flipped upside down, one shot from the Up-n-Atomizer pops it right back onto the highway.
+It is easily the most useful secret tool in the game!"""
+    },
+    {
+        "id": "gta_secret_noose_outfit_unlock",
+        "title": "How to Keep the Rare SWAT & NOOSE Outfit",
+        "hook": "Here is how players unlock and save the restricted SWAT armor outfit in GTA Online.",
+        "text": """Here is how players unlock and save the restricted SWAT armor outfit in GTA Online. Normally, Rockstar blocks players from buying full NOOSE tactical gear at clothing stores.
+However, if you launch the Diamond Casino Heist using the Big Con approach and choose the NOOSE exit disguise, you get to wear the heavy tactical uniform during the escape.
+By saving it through specific outfit slots or unlocking the career progress reward, you can roll up to any heist looking like an elite tactical unit.
+Would you rock the SWAT outfit in free roam?"""
+    },
+    {
+        "id": "gta_secret_secret_island_shack",
+        "title": "The Creepy Cabin Hidden in the Northern Woods",
+        "hook": "Deep in the woods of Paleto Forest is an eerie cabin players rarely visit.",
+        "text": """Deep in the woods of Paleto Forest is an eerie cabin players rarely visit. Far away from the highways, hidden among the tall redwood trees, sits a weathered wooden shack covered in strange markings.
+Nearby, you can spot abandoned camping gear, eerie ambient animal noises, and even Bigfoot tracks if you follow the dirt trails during foggy mornings.
+Rockstar packed the northern forests with creepy details that ninety percent of players fly straight over in helicopters without ever landing.
+Will you go explore Paleto Forest on foot tonight?"""
+    },
+
+    # LOTE 5 (21/12 a 23/12) - SEGREDOS, EASTER EGGS E ITENS RAROS
+    {
+        "id": "gta_secret_ratman_subway_tunnel",
+        "title": "The Creepy Ratman Mystery in the Sewers",
+        "hook": "Players have been searching for a terrifying creature in the GTA subway tunnels for years.",
+        "text": """Players have been searching for a terrifying creature in the GTA subway tunnels for years. Dating all the way back to GTA 4, rumors of the Ratman haunted the dark underground tracks of Liberty City and Los Santos.
+If you walk deep into the storm drains beneath Vinewood at night, you will hear bizarre echoing footsteps, dripping water, and strange glowing graffiti symbols.
+While Rockstar never confirmed if Ratman is real, creepy homeless camps and bloody footprints deep underground still freak players out today.
+Would you walk through the dark subway tunnels alone?"""
+    },
+    {
+        "id": "gta_secret_rare_mariachi_tornado",
+        "title": "How to Get the Secret Mariachi Tornado Car",
+        "hook": "You can steal a secret guitar-filled vintage car from a hidden cliffside event.",
+        "text": """You can steal a secret guitar-filled vintage car from a hidden cliffside event. Head to the dirt ridge near Altruist Camp in Blaine County right before seven PM in GTA Online.
+Wait with a sniper rifle aimed at the opposite cliff, and two NPCs will speed toward the edge in a rusty Tornado convertible.
+Take out the driver before the car flies off the cliff, grab the vehicle, and drive it straight into your garage.
+It is one of the rarest story-Easter-egg vehicles you can actually keep!"""
+    },
+    {
+        "id": "gta_secret_underwater_ufo_paleto",
+        "title": "The Sunken Alien UFO Off Paleto Bay",
+        "hook": "There is a massive crashed alien spaceship hidden at the bottom of the ocean in GTA 5.",
+        "text": """There is a massive crashed alien spaceship hidden at the bottom of the ocean in GTA 5. Take a Kraken submarine or scuba gear to the far northern coast just past Paleto Bay.
+Dive deep into the dark blue trench and turn on your spotlight—resting in the sand is a giant, barnacle-covered flying saucer.
+Even after more than a decade, nobody knows how long it has been down there or if it connects to the Mount Chiliad mystery.
+Have you ever swum right up to the sunken UFO?"""
+    },
+    {
+        "id": "gta_secret_bigfoot_eyewitness",
+        "title": "How to Spot Bigfoot During Predator Mission",
+        "hook": "You can actually spot Bigfoot through a thermal sniper scope in GTA 5.",
+        "text": """You can actually spot Bigfoot through a thermal sniper scope in GTA 5. During the Story Mode mission called Predator, Michael and Trevor hunt the O'Neil brothers in a helicopter over the dark woods.
+As you scan the forest floor with the thermal vision scope, look toward the lower right corner near the river.
+Standing completely still among the trees is a massive, glowing humanoid heat signature—and if you zoom in, it vanishes into thin air!
+Did you catch Bigfoot on your thermal scope?"""
+    },
+    {
+        "id": "gta_secret_arcade_fortune_teller",
+        "title": "The Creepy Fortune Teller Machine Secret",
+        "hook": "This arcade machine in GTA Online predicts bizarre secrets when you use it.",
+        "text": """This arcade machine in GTA Online predicts bizarre secrets when you use it. Buy the Madam Nazar fortune-teller cabinet for your Arcade and interact with it repeatedly.
+She does not just repeat generic lines—she occasionally whispers cryptic Red Dead Redemption 2 references, cursed numbers, and hidden Easter eggs about your character's future.
+Every time you press the button, there is even a rare chance she unlocks a secret collectible clue or a special award.
+Have you ever tried Madam Nazar's machine?"""
+    },
+    {
+        "id": "gta_secret_altruist_camp_shootout",
+        "title": "The Secret Cult Cave Below Altruist Camp",
+        "hook": "There is a hidden cave right underneath the Altruist Cult camp in GTA 5.",
+        "text": """There is a hidden cave right underneath the Altruist Cult camp in GTA 5. When playing as Trevor, if you deliver four random hitchhikers to the creepy mountain compound, a secret final shootout triggers.
+After clearing out the cult members, walk along the rocky cliff edge below the main wooden gate to find a hidden cave entrance.
+Inside, you will discover glowing ritual paintings, an eerie skull altar, and a hidden baseball bat weapon.
+Most players finish the shootout and leave without ever finding the cave!"""
+    },
+    {
+        "id": "gta_secret_free_armored_paragon",
+        "title": "How to Get a Free Armored Paragon R",
+        "hook": "You can unlock a bulletproof luxury sports car with machine guns completely free.",
+        "text": """You can unlock a bulletproof luxury sports car with machine guns completely free. In GTA Online, purchase a Casino Penthouse and host all six Casino Story Missions from Ms. Baker as the leader.
+Once you complete the final mission, Ms. Baker sends you a text message directing you to a secret shipping container at the docks.
+Inside is the Enus Paragon R Armored—a sleek, fast luxury coupe equipped with dual front machine guns that you cannot buy on any website.
+Go claim yours if you haven't yet!"""
+    },
+    {
+        "id": "gta_secret_secret_fib_interior",
+        "title": "How to Break Into the Burned FIB Building",
+        "hook": "You can still explore the destroyed top floors of the FIB skyscraper in free roam.",
+        "text": """You can still explore the destroyed top floors of the FIB skyscraper in free roam. After completing the Bureau Raid heist in Story Mode, most players assume the building is locked forever.
+However, fly a helicopter onto the damaged roof terrace and walk down through the shattered skylight windows.
+You can explore the charred offices, collapsed ceilings, and secret server hallways where the heist took place.
+It is one of the coolest hidden interiors in Los Santos!"""
+    },
+    {
+        "id": "gta_secret_peyote_animal_mode",
+        "title": "How to Turn Into a Bird or Shark in GTA",
+        "hook": "Did you know you can literally play as a Great White Shark or a Seagull in GTA 5?",
+        "text": """Did you know you can literally play as a Great White Shark or a Seagull in GTA 5? Hidden across twenty-seven secret spots on land and underwater are tiny green Peyote plants.
+Walk up to one and eat it, and your character hallucinates—transforming into a dog, a mountain lion, a hawk, or even a massive shark swimming through the ocean.
+You can fly over Los Santos dropping bombs on pedestrians as a seagull or terrorize beaches as a shark!
+Which animal would you transform into first?"""
+    },
+
+    # ESPECIAIS DE NATAL (24/12 e 25/12)
+    {
+        "id": "gta_xmas_weazel_plaza_diehard",
+        "title": "Christmas Special: The Secret Die Hard Rooftop Event",
+        "hook": "On Christmas Eve in GTA Online, a secret Die Hard shootout triggers at Weazel Plaza.",
+        "text": """On Christmas Eve in GTA Online, a secret Die Hard shootout triggers at Weazel Plaza. Every year during the festive snow event, wait near the towering Weazel Plaza skyscraper at night until a red flare lights up the sky.
+A group of heavily armed criminals rappels onto the roof just like the classic Christmas movie Die Hard.
+Take them out in a festive rooftop gunfight and you unlock the rare WM 29 Pistol—a secret holiday weapon you keep forever!
+Have you completed the Weazel Plaza Christmas event yet?"""
+    },
+    {
+        "id": "gta_xmas_the_gooch_grinch",
+        "title": "Christmas Special: How to Catch The Gooch (GTA Grinch)",
+        "hook": "Watch your pockets this Christmas in GTA Online, because The Gooch is hunting players.",
+        "text": """Watch your pockets this Christmas in GTA Online, because The Gooch is hunting players. Inspired by the Grinch, this creepy green monster randomly ambushes players who are carrying cash and snacks during the holiday event.
+He knocks you down in the snow, steals ten thousand dollars from your wallet, and sprints away laughing into the night.
+Chase him down and take him out before he disappears to recover your cash, earn a twenty-five thousand dollar bonus, and unlock the exclusive Gooch Mask!
+Merry Christmas—and watch your back!"""
+    },
+    {
+        "id": "gta_xmas_yeti_hunt_snow",
+        "title": "Christmas Special: How to Hunt the Secret Yeti",
+        "hook": "Deep in the snowy woods of Raton Canyon, a terrifying Yeti is stalking GTA players.",
+        "text": """Deep in the snowy woods of Raton Canyon, a terrifying Yeti is stalking GTA players. During the Christmas snow event, drive up north until you get a mysterious message about a missing hiker and strange footprints.
+Search the white area on your radar for five snowy clues—including a torn tent, an overturned jeep, and a bloody deer carcass.
+Once you inspect all five clues between nine PM and six AM, the giant Yeti charges out of the blizzard!
+Defeat him to unlock the exclusive Yeti Outfit for your wardrobe!"""
+    },
+    {
+        "id": "gta_xmas_holiday_hauler_gifts",
+        "title": "Christmas Special: Chase the Coca-Cola Holiday Truck",
+        "hook": "A glowing red holiday truck drives around Los Santos dropping free Christmas gifts.",
+        "text": """A glowing red holiday truck drives around Los Santos dropping free Christmas gifts. During Christmas Day in GTA Online, look for the festive eCola Happy Holidays Hauler cruising down the snowy highways playing jingle bells.
+Follow closely behind the truck and it periodically drops glowing gift boxes right onto the snow-covered road.
+Drive over them to collect free cash, snacks, festive sweaters, and rare holiday ammo!
+Just be careful—other players in the lobby will be racing you for those presents!"""
+    },
+    {
+        "id": "gta_xmas_snowball_launcher",
+        "title": "Christmas Special: The Secret Snowball Launcher Weapon",
+        "hook": "Did you know you can unlock a rapid-fire Snowball Launcher for Christmas in GTA?",
+        "text": """Did you know you can unlock a rapid-fire Snowball Launcher for Christmas in GTA? While regular snowballs let you have fun fistfights in the snow, logging in during the holiday week rewards you with a full grenade-launcher style Snowball Launcher.
+You can also pick up fresh snowballs anywhere on the ground by pressing left on the D-pad while unarmed.
+Nothing beats launching snowballs at armored supercars or starting a massive lobby snowball war on Christmas Day!
+Happy Holidays to every GTA player out there!"""
+    },
+    {
+        "id": "gta_xmas_vice_city_snow_theory",
+        "title": "Christmas Special: Will It Ever Snow in Vice City?",
+        "hook": "Everyone is wondering if Rockstar will add Christmas snow to GTA 6 Vice City.",
+        "text": """Everyone is wondering if Rockstar will add Christmas snow to GTA 6 Vice City. Even though Miami almost never sees real snow, Rockstar has turned Los Santos into a winter wonderland every December for over ten years.
+Fans are already imagining cruising down Ocean Beach in a white blizzard, throwing snowballs on Vice Beach, and hunting festive Easter eggs in the Leonida swamps.
+Even a rare tropical winter storm would make Christmas in GTA 6 unforgettable.
+Would you want Christmas snow in Vice City? Drop a comment below!"""
+    },
+
+    # LOTE 6 (26/12 a 29/12) - MAIS CURIOSIDADES, LUGARES SECRETOS E MISSÕES
+    {
+        "id": "gta_secret_pacific_standard_vault",
+        "title": "You Can Walk Inside the Pacific Standard Bank",
+        "hook": "Most players never realize the Pacific Standard Bank is open in free roam.",
+        "text": """Most players never realize the Pacific Standard Bank is open in free roam. Located right in downtown Vinewood, the massive marble lobby from the classic four-player heist is completely accessible even outside of missions.
+You can walk straight through the front doors, explore the teller counters, and head downstairs toward the heavy steel vault gates.
+It is one of the best hidden hangout spots for roleplay or escaping police chases in the city!"""
+    },
+    {
+        "id": "gta_secret_secret_alien_egg_mission",
+        "title": "The Secret Alien Egg Resupply Mission",
+        "hook": "There is a legendary secret UFO mission in GTA Online that takes 600 tries to unlock.",
+        "text": """There is a legendary secret UFO mission in GTA Online that takes 600 tries to unlock. After completing six hundred Gunrunning Bunker resupply missions, launch one more between nine PM and eleven PM.
+Instead of a normal supply run, Agent 14 calls you in a panic and sends you to a crashed flying saucer in the Chiliad swamp.
+Surrounding the glowing wreckage are dead scientists and a mysterious pulsing Alien Egg—and hostile aliens spawn to stop you from taking it!"""
+    },
+    {
+        "id": "gta_secret_hidden_casino_penthouse",
+        "title": "Secret Details Inside the Diamond Casino Vault",
+        "hook": "Rockstar hid insane secret details inside the Diamond Casino you only see once.",
+        "text": """Rockstar hid insane secret details inside the Diamond Casino you only see once. When scoping out the vault or sneaking through the basement corridors during the heist, look closely at the security monitors and paintings.
+You can spot subtle references to Vice City, Red Dead Redemption, and even hidden blueprints for future robberies.
+Plus, if you win the Lucky Wheel mystery prize, there is a tiny chance of winning a super rare Lost Slamvan you cannot buy anywhere!"""
+    },
+    {
+        "id": "gta_secret_mount_chiliad_cable_car",
+        "title": "The Hidden Mural Secret at the Cable Car Station",
+        "hook": "The most famous mystery in gaming history is painted right on this mountain wall.",
+        "text": """The most famous mystery in gaming history is painted right on this mountain wall. Take the Paleto Bay cable car all the way to the summit of Mount Chiliad and step inside the station.
+Right there on the concrete wall is the cryptic Mount Chiliad Mural—showing an eye at the top, a UFO, a cracked egg, and a stick-figure jetpack.
+Over ten years later, players still debate every single line on that wall!"""
+    },
+    {
+        "id": "gta_secret_franklin_aunt_house",
+        "title": "Weird Details Inside Lester's Creepy House",
+        "hook": "If you look closely inside Lester Crest's house, you will find some weird secrets.",
+        "text": """If you look closely inside Lester Crest's house, you will find some weird secrets. During Story Mode cutscenes, fans zoomed in on the messy shelves and whiteboards around his living room.
+Lester has action figures, conspiracy maps of UFO sightings, old arcade posters, and sticky notes tracking every major criminal in Los Santos.
+Even his computer screens show active hacking terminals monitoring government agencies in real time!"""
+    },
+    {
+        "id": "gta_secret_secret_car_impound",
+        "title": "How to Never Lose Your Rare Cars in Story Mode",
+        "hook": "Did you know the police impound saves your rare cars even if you abandon them?",
+        "text": """Did you know the police impound saves your rare cars even if you abandon them? In GTA 5 Story Mode, if you spend hundreds of thousands upgrading a rare street car and leave it behind during a mission, do not panic.
+Instead of vanishing forever, the car is towed to the Mission Row Police Impound downtown.
+Just walk up to the side gate, pay two hundred fifty dollars, and drive your customized ride right back out!"""
+    },
+    {
+        "id": "gta_secret_underwater_hatch_morse2",
+        "title": "The Secret Underwater Cave Near Pacific Bluffs",
+        "hook": "There is a hidden underwater sea cave in GTA 5 that leads to a secret cove.",
+        "text": """There is a hidden underwater sea cave in GTA 5 that leads to a secret cove. Head to the eastern rocky coastline near Mount Gordo and dive beneath the crashing waves.
+Hidden behind jagged underwater rocks is a natural sea tunnel large enough to swim straight through.
+Pop out on the other side and you will find a secluded, glowing cavern completely hidden from helicopters and radar above!"""
+    },
+    {
+        "id": "gta_secret_rare_hearse_spawn",
+        "title": "How to Spawn the Secret Romero Hearse",
+        "hook": "You can force a super rare spooky Hearse to spawn at the Los Santos church.",
+        "text": """You can force a super rare spooky Hearse to spawn at the Los Santos church. Head over to the Hill Valley Church in Pacific Bluffs and check the parking lot near the cemetery.
+If you have a friend who already owns the Romero Hearse drive past, or you launch a specific MC resupply mission there, a black Hearse with a coffin in the back spawns right outside.
+Drive it straight into your garage to keep one of the spookiest rides in the game!"""
+    },
+    {
+        "id": "gta_secret_trevor_mother_easter",
+        "title": "The Bizarre Secret Ending for Trevor's Mom",
+        "hook": "There is a secret post-credits mission with Trevor that most players completely missed.",
+        "text": """There is a secret post-credits mission with Trevor that most players completely missed. After finishing the main story of GTA 5, switch to Trevor and walk inside his dusty trailer in Sandy Shores.
+Waiting at the kitchen table is his real mother, demanding he steal a Deludamol van full of pills from a pharmacy.
+Once you deliver the van back to his trailer and step inside, she has vanished into thin air—leaving players wondering if she was ever even there!"""
+    },
+    {
+        "id": "gta_secret_secret_yacht_captain",
+        "title": "Secret Things You Can Do on Your Galaxy Super Yacht",
+        "hook": "Most GTA players own a Super Yacht and never use its coolest secret feature.",
+        "text": """Most GTA players own a Super Yacht and never use its coolest secret feature. Walk up to the bridge and talk to Captain Darcy, or turn on your Yacht Air Defenses from the interaction menu.
+Even fighter jets and Oppressor Mk Twos trying to grief you will get blasted straight out of the sky automatically!
+Plus, you can even unlock a free Captain's Outfit by completing all six Super Yacht Life missions!"""
+    },
+    {
+        "id": "gta_secret_secret_phone_cheats",
+        "title": "Weird Secret Phone Numbers You Can Call in GTA 5",
+        "hook": "Dialing secret numbers on your GTA 5 phone triggers crazy hidden effects.",
+        "text": """Dialing secret numbers on your GTA 5 phone triggers crazy hidden effects. Open your contacts, press square or X to pull up the dial pad, and type in 1-999-367-3767—which spells EMPEROR.
+Instantly, a massive fiery explosion erupts high in the sky above your head, and your phone turns completely black!
+Another secret number, 1-999-759-3255, launches you straight into the sky with zero parachute! Try them in Story Mode!"""
+    },
+    {
+        "id": "gta_secret_secret_bunker_shooting",
+        "title": "The Secret Bunker Shooting Range Reward",
+        "hook": "Beating this hidden shooting range challenge gives you free permanent explosive upgrades.",
+        "text": """Beating this hidden shooting range challenge gives you free permanent explosive upgrades. Inside your Gunrunning Bunker, buy the Shooting Range upgrade and complete all three tiers of target challenges.
+Not only do you unlock exclusive metallic weapon tints, you also permanently increase your character's carrying capacity for sticky bombs, grenades, and RPG rockets!
+It is one of the best hidden permanent buffs in GTA Online!"""
+    },
+
+    # ESPECIAIS DE ANO NOVO (30/12, 31/12 e 01/01/2027)
+    {
+        "id": "gta_nye_fireworks_launcher",
+        "title": "New Year's Special: Free Fireworks Launcher & Celebrations",
+        "hook": "Every New Year's Eve, GTA Online lights up the sky with secret fireworks.",
+        "text": """Every New Year's Eve, GTA Online lights up the sky with secret fireworks. Logging in between December thirtieth and January first rewards players with a free Firework Launcher and twenty colorful rockets.
+Head up to Vinewood Sign or the top of Maze Bank Tower with your friends at midnight and fire them over the skyline of Los Santos.
+It is one of the best yearly traditions in gaming! Are you celebrating New Year's in GTA?"""
+    },
+    {
+        "id": "gta_nye_maze_bank_midnight",
+        "title": "New Year's Special: Best Secret Spots to Watch Fireworks",
+        "hook": "Here are the three best secret spots in GTA to celebrate New Year's at midnight.",
+        "text": """Here are the three best secret spots in GTA to celebrate New Year's at midnight. Number one: the roof of the Diamond Casino, where you can pop champagne and overlook the whole city.
+Number two: the top of Mount Chiliad, giving you a three-hundred-sixty-degree view of the entire map.
+And number three: the deck of your Super Yacht anchored off Vespucci Beach with the hot tub running!
+Which spot are you choosing for New Year's?"""
+    },
+    {
+        "id": "gta_nye_best_secrets_2026",
+        "title": "New Year's Special: Top 3 GTA Secrets to Try Before 2027",
+        "hook": "Before 2027 begins, make sure you have tried these three insane GTA secrets.",
+        "text": """Before 2027 begins, make sure you have tried these three insane GTA secrets. First, dive to the sunken UFO off Paleto Bay if you have never seen it in person.
+Second, break into the secret Great Chaparral mineshaft with a sticky bomb to uncover the vintage murder mystery.
+And third, unlock the Navy Revolver or Stone Hatchet before your next heist!
+Which secret on this list have you already done?"""
+    },
+    {
+        "id": "gta_nye_happy_new_year_2027",
+        "title": "New Year's Eve: Countdown to 2027 in Vice City",
+        "hook": "As we count down the final hours to 2027, the hype for Vice City is unreal.",
+        "text": """As we count down the final hours to 2027, the hype for Vice City is unreal. Millions of players around the world are closing out 2026 by grinding final heists, popping fireworks in Los Santos, and hunting every last Easter egg.
+Whether you are playing solo, running with your crew, or exploring hidden mysteries, thank you for being part of this community all year long.
+Drop your 2027 gaming goals in the comments below!"""
+    },
+    {
+        "id": "gta_nye_champagne_yacht_party",
+        "title": "New Year's Eve: How to Pop Free Champagne Anywhere",
+        "hook": "Did you know you can carry Blêuter'd Champagne in your inventory for New Year's?",
+        "text": """Did you know you can carry Blêuter'd Champagne in your inventory for New Year's? Head into the Diamond Casino bar or your Nightclub VIP area and grab a bottle of celebratory champagne.
+Even better, step onto your Super Yacht or Penthouse balcony, open your Interaction Menu, and set your celebratory action to Pop Champagne.
+Spray it over your supercars at midnight to ring in 2027 in true Los Santos billionaire style!"""
+    },
+    {
+        "id": "gta_nye_midnight_ghost_event",
+        "title": "New Year's Eve: Spooky Midnight Mysteries to Hunt Tonight",
+        "hook": "If you are staying up until midnight on New Year's Eve, go hunt these timed secrets.",
+        "text": """If you are staying up until midnight on New Year's Eve, go hunt these timed secrets. At eleven PM, climb Mount Gordo to witness the ghost of Jolene Cranley-Evans floating above the bloody cliffside.
+Then fly over to Fort Zancudo or Mount Chiliad between one AM and three AM to spot hovering UFOs in the night sky.
+Starting the New Year with GTA's creepiest timed Easter eggs is a classic tradition!"""
+    },
+    {
+        "id": "gta_nye_welcome_2027_vice",
+        "title": "Happy New Year 2027: What's Coming Next for GTA",
+        "hook": "Happy New Year 2027! Here is to the biggest year ever for GTA mysteries.",
+        "text": """Happy New Year 2027! Here is to the biggest year ever for GTA mysteries. From hidden underground bunkers and swamp cults in Leonida to the wildest Easter eggs ever packed into an open world, this year is going to be unforgettable.
+Make sure you are following the page because we are uncovering new secrets, rare items, and hidden locations every single day of 2027.
+Happy New Year from GTA 6 Mysteries!"""
+    },
+    {
+        "id": "gta_nye_2027_first_heist",
+        "title": "New Year 2027: Best Way to Make Millions on Day One",
+        "hook": "Start 2027 rich in GTA Online with this secret solo money method.",
+        "text": """Start 2027 rich in GTA Online with this secret solo money method. Instead of grinding low-paying contact missions, combine the Cayo Perico Heist with the Cluckin Bell Farm Raid and daily Stash House raids.
+You can pull in over two million dollars completely solo in just a couple of hours.
+Plus, always check the daily Shipwreck chest on the beach for easy extra cash and a free pirate outfit!"""
+    },
+    {
+        "id": "gta_nye_2027_hidden_trophies",
+        "title": "New Year 2027: Rare Secret Trophies Most Players Miss",
+        "hook": "Start 2027 by unlocking the rarest hidden trophies in your GTA Arcade.",
+        "text": """Start 2027 by unlocking the rarest hidden trophies in your GTA Arcade. Inside the Shiny Wasabi Kitty Claw machine, there is a secret plushie collection that almost nobody ever completes.
+Even rarer, winning the Kitty Claw plushies unlocks exclusive hidden T-shirts and glass display trophies inside your Arcade office.
+Are you brave enough to grind the claw machine in 2027? Comment below!"""
     }
 ]
 
 
+def get_gta6_stories() -> List[Dict[str, str]]:
+    """Retorna apenas os roteiros 100% focados em GTA 6 com CTA completo."""
+    result = []
+    for s in VIRAL_STORIES:
+        if s.get("id", "").startswith("gta6_"):
+            copy_s = dict(s)
+            copy_s["text"] = ensure_cta(copy_s["text"])
+            result.append(copy_s)
+    return result
+
+
 def get_random_story() -> Dict[str, str]:
-    """Retorna um roteiro aleatório do acervo."""
+    """Retorna um roteiro aleatório 100% focado em GTA 6 com CTA completo."""
     import random
-    return random.choice(VIRAL_STORIES)
+    return random.choice(get_gta6_stories())
